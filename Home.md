@@ -26,7 +26,8 @@ function o1_flush_cache_button( $wp_admin_bar ) {
         return;
     }
 
-    if ( 'flush' === $_GET['flush-cache-button']
+    if ( isset( $_GET['flush-cache-button'] )
+        && 'flush' === $_GET['flush-cache-button']
         && wp_verify_nonce( $_GET['_wpnonce'], 'flush-cache-button' )
     ) {
         wp_cache_flush();
