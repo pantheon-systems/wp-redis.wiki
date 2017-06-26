@@ -5,12 +5,12 @@ Welcome to the wp-redis wiki!
 #### Add cache hit / miss rate to footer when logged in
 
 ```php
-add_action( 'wp_footer', function(){
+add_action( 'wp_footer', function () {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
     $GLOBALS['wp_object_cache']->stats();
-});
+} );
 ```
 
 #### Add a toolbar item to flush the object cache
